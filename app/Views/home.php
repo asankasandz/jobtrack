@@ -1,6 +1,20 @@
 <?php
 $openCount  = count($vacancies);
 $isLoggedIn = !empty($_SESSION['user_id']);
+
+// ---- Hero picture ----
+// To change the picture on the right of the hero section, just put a photo named
+// hero.jpg (or hero.jpeg / hero.png / hero.webp) into the folder public/assets/ - no code change.
+// With no photo there, the example "application tracker" card is shown instead.
+$heroPhoto = '';
+foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+    $file = __DIR__ . '/../../public/assets/hero.' . $ext;
+    if (is_file($file)) {
+        $heroPhoto = 'assets/hero.' . $ext . '?v=' . filemtime($file);   // ?v= makes the browser load a replaced photo
+        break;
+    }
+}
+$heroCaption = '';   // optional line of text under the photo, e.g. 'Our team at the annual meeting, 2026'
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -65,6 +79,12 @@ $isLoggedIn = !empty($_SESSION['user_id']);
       </ul>
     </div>
 
+    <?php if ($heroPhoto !== ''): ?>
+      <figure class="hero-visual hero-photo">
+        <img src="<?= htmlspecialchars($heroPhoto) ?>" alt="">
+        <?php if ($heroCaption !== ''): ?><figcaption><?= htmlspecialchars($heroCaption) ?></figcaption><?php endif; ?>
+      </figure>
+    <?php else: ?>
     <div class="hero-visual" aria-hidden="true">
       <div class="tracker-card">
         <div class="tracker-head">
@@ -93,6 +113,7 @@ $isLoggedIn = !empty($_SESSION['user_id']);
         </div>
       </div>
     </div>
+    <?php endif; ?>
   </div>
 
   <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">

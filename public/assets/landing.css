@@ -250,6 +250,11 @@ img { display: block; max-width: 100%; }
 /* Hero visual: example tracker card */
 .hero-visual { position: relative; }
 
+/* A real photo in the hero (public/assets/hero.jpg) */
+.hero-photo { margin: 0; }
+.hero-photo img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow-lg); }
+.hero-photo figcaption { margin-top: 14px; font-size: 13px; color: #cfe8fb; }
+
 .tracker-card {
   position: relative;
   background: var(--white);
