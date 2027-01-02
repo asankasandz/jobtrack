@@ -29,9 +29,11 @@ $icons = [
   <a class="hr-nav-item <?= $activePage === 'vacancies.manage' ? 'active' : '' ?>" href="index.php?route=vacancies.manage"><?= $svgStart . $icons['briefcase'] ?></svg>Vacancies</a>
   <?php if ($isAdmin): ?>
     <a class="hr-nav-item <?= $activePage === 'hr.dashboard' ? 'active' : '' ?>" href="index.php?route=hr.dashboard"><?= $svgStart . $icons['file'] ?></svg>Applications</a>
+  <?php endif; ?>
+  <a class="hr-nav-item <?= $activePage === 'admin.reports' ? 'active' : '' ?>" href="index.php?route=admin.reports"><?= $svgStart . $icons['chart'] ?></svg>Reports</a>
 
+  <?php if ($isAdmin): ?>
     <div class="side-label">Administration</div>
     <a class="hr-nav-item <?= $activePage === 'admin.users' ? 'active' : '' ?>" href="index.php?route=admin.users"><?= $svgStart . $icons['users'] ?></svg>Users<?php if ($pendingBadge > 0): ?><span class="nav-badge"><?= $pendingBadge ?></span><?php endif; ?></a>
-    <a class="hr-nav-item <?= $activePage === 'admin.reports' ? 'active' : '' ?>" href="index.php?route=admin.reports"><?= $svgStart . $icons['chart'] ?></svg>Reports</a>
   <?php endif; ?>
 </div>

@@ -1,8 +1,9 @@
 <?php
 
-// Super Admin only: dashboard, user management (add / edit / deactivate / delete)
-// and reports. Everything HR can do (vacancies, applications) is also open to the
-// admin through the normal HR pages - see Auth::requireStaff().
+// Super Admin only: dashboard and user management (add / edit / deactivate / delete).
+// Reports (below) are open to HR as well as the Super Admin - see Auth::requireStaff().
+// Everything HR can do (vacancies, applications) is also open to the admin through
+// the normal HR pages - see Auth::requireStaff().
 class AdminController
 {
     // ---------- Dashboard ----------
@@ -236,7 +237,7 @@ class AdminController
     // Stage-by-stage report: who passed or failed each stage, with HR's note.
     public function reports()
     {
-        Auth::requireRole('admin');
+        Auth::requireStaff();
 
         $filters = $this->reportFilters();
         $rows = Report::stageReport($filters);
@@ -257,7 +258,7 @@ class AdminController
     // Same report as a downloadable CSV file (opens in Excel).
     public function reportsCsv()
     {
-        Auth::requireRole('admin');
+        Auth::requireStaff();
 
         $rows = Report::stageReport($this->reportFilters());
 
